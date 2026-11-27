@@ -161,6 +161,7 @@ def show_exam_result(request, course_id, submission_id):
 
     questions = Question.objects.filter(course=course)
     selected_choices = submission.choices.all()
+    selected_ids = [choice.id for choice in selected_choices]  # NEW
 
     total_score = 0
     question_results = []
@@ -194,6 +195,8 @@ def show_exam_result(request, course_id, submission_id):
         'submission': submission,
         'question_results': question_results,
         'total_score': total_score,
+        'selected_ids': selected_ids,  # NEW
+        'grade': total_score,          # NEW
     }
 
     return render(
@@ -201,6 +204,5 @@ def show_exam_result(request, course_id, submission_id):
         'onlinecourse/exam_result_bootstrap.html',
         context
     )
-
 
 
